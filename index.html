@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendWear — Wear Your Vibe | Premium T-Shirts</title>
+  <meta name="description" content="TrendWear — Premium trendy t-shirts for the bold generation. Oversized, graphic, minimal & streetwear tees." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">TREND<span>WEAR</span></a>
+      <div class="nav-center" id="navCenter">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="products.html" class="nav-link">Shop</a>
+        <a href="products.html?category=graphic" class="nav-link">Graphic</a>
+        <a href="products.html?category=streetwear" class="nav-link">Streetwear</a>
+        <div class="nav-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search tees..." />
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="nav-action" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></a>
+        <a href="cart.html" class="nav-action" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
+        <a href="auth.html" class="nav-action" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-marquee">
+        <div class="hero-marquee-track">
+          <span>TRENDWEAR</span><span>WEAR YOUR VIBE</span><span>TRENDWEAR</span><span>WEAR YOUR VIBE</span>
+        </div>
+      </div>
+      <div class="container" style="position:relative;z-index:1;display:flex;align-items:center;min-height:calc(100vh - 120px)">
+        <div class="hero-content fade-up">
+          <div class="hero-label"><i class="fa-solid fa-bolt"></i> New Collection 2025</div>
+          <h1 class="hero-title">WEAR YOUR<br/><span class="highlight">VIBE.</span></h1>
+          <p class="hero-desc">Premium t-shirts crafted for the bold generation. From oversized streetwear to minimal classics — find your perfect fit.</p>
+          <div class="hero-buttons">
+            <a href="products.html" class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> Shop Now</a>
+            <a href="products.html" class="btn btn-outline"><i class="fa-solid fa-arrow-right"></i> Explore Collection</a>
+          </div>
+          <div class="hero-stats">
+            <div><div class="hero-stat-num">500+</div><div class="hero-stat-label">Happy Customers</div></div>
+            <div><div class="hero-stat-num">50+</div><div class="hero-stat-label">Unique Designs</div></div>
+            <div><div class="hero-stat-num">4.8★</div><div class="hero-stat-label">Avg Rating</div></div>
+          </div>
+        </div>
+        <div class="hero-images">
+          <div class="hero-img-card"><img src="assets/img/product-1.png" alt="Featured Tee" /></div>
+          <div class="hero-img-card"><img src="assets/img/product-2.png" alt="Classic Tee" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CATEGORIES ═══ -->
+    <section class="categories">
+      <div class="container">
+        <div class="section-header fade-up">
+          <h2 class="section-title">Shop by Category</h2>
+          <a href="products.html" class="section-link">View All <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="cat-grid fade-up" id="catGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══ FEATURED PRODUCTS ═══ -->
+    <section class="products-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <h2 class="section-title">Trending Now 🔥</h2>
+          <a href="products.html" class="section-link">See All <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="product-grid fade-up" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══ NEWSLETTER ═══ -->
+    <section class="newsletter">
+      <div class="container">
+        <div class="newsletter-card fade-up">
+          <h2>Join the <span class="highlight" style="color:var(--accent)">TrendWear</span> Club</h2>
+          <p>Get 15% off your first order + early access to new drops.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email address" />
+            <button class="btn btn-primary">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">TREND<span>WEAR</span></a>
+          <p>Premium t-shirts for the bold generation. Crafted with love, designed to stand out.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="products.html?category=graphic">Graphic Tees</a>
+          <a href="products.html?category=oversized">Oversized</a>
+          <a href="products.html?category=minimal">Minimal</a>
+          <a href="products.html?category=streetwear">Streetwear</a>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="#">Shipping & Returns</a>
+          <a href="#">Size Guide</a>
+          <a href="#">FAQs</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 TrendWear. All rights reserved.</span>
+        <span>Made with ♥ in India</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

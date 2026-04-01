@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All T-Shirts — TrendWear</title>
+  <meta name="description" content="Browse the full TrendWear collection. Filter by category, size, and price." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="products">
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">TREND<span>WEAR</span></a>
+      <div class="nav-center" id="navCenter">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link active">Shop</a>
+        <a href="products.html?category=graphic" class="nav-link">Graphic</a>
+        <a href="products.html?category=streetwear" class="nav-link">Streetwear</a>
+        <div class="nav-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search tees..." />
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="nav-action" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></a>
+        <a href="cart.html" class="nav-action" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
+        <a href="auth.html" class="nav-action" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="listing-page">
+    <div class="container">
+      <div class="listing-header fade-up">
+        <h1>All T-Shirts</h1>
+        <p>Discover our complete collection of premium tees.</p>
+      </div>
+
+      <!-- Mobile Filter Toggle -->
+      <button class="btn btn-dark filter-toggle" id="filterToggle" style="display:none">
+        <i class="fa-solid fa-sliders"></i> Filters
+      </button>
+
+      <div class="listing-layout">
+        <!-- Filters Sidebar -->
+        <aside class="filters" id="filters">
+          <div>
+            <div class="filter-title">Category <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="filter-group">
+              <label><input type="checkbox" class="cat-filter" value="graphic" /> Graphic Tees</label>
+              <label><input type="checkbox" class="cat-filter" value="minimal" /> Minimal</label>
+              <label><input type="checkbox" class="cat-filter" value="streetwear" /> Streetwear</label>
+              <label><input type="checkbox" class="cat-filter" value="oversized" /> Oversized</label>
+            </div>
+          </div>
+
+          <div>
+            <div class="filter-title">Size <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="size-options">
+              <button class="size-pill" data-size="S">S</button>
+              <button class="size-pill" data-size="M">M</button>
+              <button class="size-pill" data-size="L">L</button>
+              <button class="size-pill" data-size="XL">XL</button>
+              <button class="size-pill" data-size="XXL">XXL</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="filter-title">Price Range <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="price-range">
+              <input type="number" id="minPrice" placeholder="₹ Min" />
+              <span style="color:var(--gray-500)">—</span>
+              <input type="number" id="maxPrice" placeholder="₹ Max" />
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <button class="btn btn-dark btn-sm btn-full" id="clearFilters">
+              <i class="fa-solid fa-rotate-left"></i> Clear All
+            </button>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div>
+          <div class="sort-bar">
+            <span>Showing <strong id="productCount">0</strong> products</span>
+            <select class="sort-select" id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low → High</option>
+              <option value="price-high">Price: High → Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest First</option>
+            </select>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">TREND<span>WEAR</span></a>
+          <p>Premium t-shirts for the bold generation.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Shop</h4><a href="products.html?category=graphic">Graphic</a><a href="products.html?category=minimal">Minimal</a><a href="products.html?category=streetwear">Streetwear</a></div>
+        <div class="footer-col"><h4>Help</h4><a href="#">Shipping</a><a href="#">Size Guide</a><a href="#">FAQs</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="#">About</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 TrendWear. All rights reserved.</span>
+        <span>Made with ♥ in India</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

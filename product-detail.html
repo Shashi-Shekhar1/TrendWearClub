@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — TrendWear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="detail">
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">TREND<span>WEAR</span></a>
+      <div class="nav-center" id="navCenter">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Shop</a>
+        <a href="products.html?category=graphic" class="nav-link">Graphic</a>
+        <a href="products.html?category=streetwear" class="nav-link">Streetwear</a>
+        <div class="nav-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search tees..." />
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="nav-action"><i class="fa-regular fa-heart"></i></a>
+        <a href="cart.html" class="nav-action"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
+        <a href="auth.html" class="nav-action"><i class="fa-regular fa-user"></i></a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="detail-page" id="detailContent">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb fade-up">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <a href="products.html">Shop</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span id="breadcrumbName">Product</span>
+      </div>
+
+      <!-- Product Detail -->
+      <div class="detail-grid">
+        <div class="detail-images fade-up">
+          <div class="detail-main-img">
+            <img id="detailImg" src="" alt="Product" />
+          </div>
+          <div class="detail-thumbs" id="detailThumbs"></div>
+        </div>
+
+        <div class="detail-info fade-up">
+          <p class="detail-cat" id="detailCat"></p>
+          <h1 class="detail-name" id="detailName"></h1>
+
+          <div class="detail-rating">
+            <div class="stars" id="detailStars"></div>
+            <span id="detailReviewCount"></span>
+          </div>
+
+          <div class="detail-price">
+            <span class="price-current" id="detailPriceCurrent"></span>
+            <span class="price-original" id="detailPriceOriginal"></span>
+            <span class="price-discount" id="detailDiscount"></span>
+          </div>
+
+          <p class="detail-desc" id="detailDesc"></p>
+
+          <!-- Size Selector -->
+          <div>
+            <p class="detail-option-label">Size <span>— Select your size</span></p>
+            <div class="detail-sizes" id="detailSizes"></div>
+          </div>
+
+          <!-- Quantity -->
+          <div>
+            <p class="detail-option-label">Quantity</p>
+            <div class="qty-control">
+              <button class="qty-btn" id="qtyMinus">−</button>
+              <span class="qty-val" id="qtyVal">1</span>
+              <button class="qty-btn" id="qtyPlus">+</button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="detail-actions">
+            <button class="btn btn-primary" id="addToCartBtn">
+              <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+            </button>
+            <button class="btn btn-outline">
+              <i class="fa-regular fa-heart"></i> Wishlist
+            </button>
+          </div>
+
+          <!-- Features -->
+          <div class="detail-features" id="detailFeatures"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <section class="reviews-section">
+      <div class="container">
+        <h2 class="section-title fade-up" style="margin-bottom:32px">Customer Reviews</h2>
+        <div id="reviewsList" class="fade-up"></div>
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-section">
+      <div class="container">
+        <h2 class="section-title fade-up" style="margin-bottom:32px">You May Also Like</h2>
+        <div class="product-grid fade-up" id="relatedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">TREND<span>WEAR</span></a>
+          <p>Premium t-shirts for the bold generation.</p>
+        </div>
+        <div class="footer-col"><h4>Shop</h4><a href="products.html?category=graphic">Graphic</a><a href="products.html?category=minimal">Minimal</a><a href="products.html?category=streetwear">Streetwear</a></div>
+        <div class="footer-col"><h4>Help</h4><a href="#">Shipping</a><a href="#">Size Guide</a><a href="#">FAQs</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="#">About</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 TrendWear. All rights reserved.</span>
+        <span>Made with ♥ in India</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
