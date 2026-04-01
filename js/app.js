@@ -205,6 +205,7 @@ class Wishlist {
       showToast('Added to wishlist!', 'success');
     }
     this.save();
+    updateWishlistBadge();
   }
 
   has(productId) {
@@ -344,17 +345,23 @@ function attachCardEvents(scope) {
 
 document.addEventListener('DOMContentLoaded', () => {
   updateCartBadge();
+  updateWishlistBadge();
   initNavbar();
   initScrollAnimations();
+  initPageLoader();
+  initAnnouncementBar();
+  initScrollProgress();
+  initBackToTop();
 
   const page = document.body.dataset.page;
   switch (page) {
-    case 'home':    initHome();    break;
+    case 'home':     initHome();     break;
     case 'products': initProducts(); break;
-    case 'detail':  initDetail();  break;
-    case 'cart':    initCart();    break;
+    case 'detail':   initDetail();   break;
+    case 'cart':     initCart();     break;
     case 'checkout': initCheckout(); break;
-    case 'auth':    initAuth();    break;
+    case 'auth':     initAuth();     break;
+    case 'wishlist': initWishlist(); break;
   }
 });
 
@@ -425,6 +432,11 @@ function initHome() {
       </a>
     `).join('');
   }
+
+  // New premium features
+  initCounters();
+  initParticles();
+  initNewsletter();
 }
 
 /* ═════════════ PRODUCTS PAGE ═════════════ */
@@ -791,5 +803,144 @@ function initAuth() {
     e.preventDefault();
     showToast('Account created successfully!', 'success');
     setTimeout(() => window.location.href = 'index.html', 1000);
+  });
+}
+
+/* ═════════════ WISHLIST PAGE ═════════════ */
+function initWishlist() {
+  renderWishlist();
+}
+
+function renderWishlist() {
+  const grid = document.getElementById('wishlistGrid');
+  const emptyMsg = document.getElementById('wishlistEmpty');
+  const countText = document.getElementById('wishlistCountText');
+  const items = wishlist.items;
+
+  if (items.length === 0) {
+    if (grid) grid.style.display = 'none';
+    if (emptyMsg) emptyMsg.style.display = 'block';
+    if (countText) countText.textContent = 'No saved items yet';
+    return;
+  }
+
+  if (emptyMsg) emptyMsg.style.display = 'none';
+  if (grid) grid.style.display = 'grid';
+  if (countText) countText.textContent = `${items.length} item${items.length > 1 ? 's' : ''} saved`;
+
+  const wishProducts = items.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  renderProductGrid(grid, wishProducts);
+}
+
+/* ═════════════ WISHLIST BADGE ═════════════ */
+function updateWishlistBadge() {
+  document.querySelectorAll('.wishlist-badge').forEach(badge => {
+    const count = wishlist.items.length;
+    badge.textContent = count > 0 ? count : '';
+  });
+}
+
+/* ═════════════ PAGE LOADER ═════════════ */
+function initPageLoader() {
+  const loader = document.getElementById('pageLoader');
+  if (!loader) return;
+  setTimeout(() => {
+    loader.classList.add('hidden');
+    setTimeout(() => loader.remove(), 600);
+  }, 1300);
+}
+
+/* ═════════════ ANNOUNCEMENT BAR ═════════════ */
+function initAnnouncementBar() {
+  const bar = document.getElementById('announcementBar');
+  const closeBtn = document.getElementById('announcementClose');
+  if (!bar || !closeBtn) return;
+
+  if (sessionStorage.getItem('tw_announcement_closed')) {
+    bar.classList.add('hidden');
+    return;
+  }
+
+  closeBtn.addEventListener('click', () => {
+    bar.classList.add('hidden');
+    sessionStorage.setItem('tw_announcement_closed', '1');
+  });
+}
+
+/* ═════════════ SCROLL PROGRESS ═════════════ */
+function initScrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = progress + '%';
+  }, { passive: true });
+}
+
+/* ═════════════ BACK TO TOP ═════════════ */
+function initBackToTop() {
+  const btn = document.getElementById('backToTop');
+  if (!btn) return;
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/* ═════════════ COUNTER ANIMATION ═════════════ */
+function initCounters() {
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(counter => {
+    const target = parseInt(counter.dataset.target);
+    const suffix = counter.textContent.includes('+') ? '+' : '';
+    let current = 0;
+    const increment = target / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        counter.textContent = target + '+';
+        clearInterval(timer);
+      } else {
+        counter.textContent = Math.floor(current) + '+';
+      }
+    }, 25);
+  });
+}
+
+/* ═════════════ HERO PARTICLES ═════════════ */
+function initParticles() {
+  const container = document.getElementById('heroParticles');
+  if (!container) return;
+  for (let i = 0; i < 20; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.top = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 8 + 's';
+    particle.style.animationDuration = (6 + Math.random() * 6) + 's';
+    particle.style.width = (2 + Math.random() * 4) + 'px';
+    particle.style.height = particle.style.width;
+    container.appendChild(particle);
+  }
+}
+
+/* ═════════════ NEWSLETTER FORM ═════════════ */
+function initNewsletter() {
+  const btn = document.getElementById('newsletterBtn');
+  const input = document.getElementById('newsletterEmail');
+  if (!btn || !input) return;
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) {
+      showToast('Please enter a valid email address', 'error');
+      return;
+    }
+    showToast('Welcome to the TrendWear Club! 🎉', 'success');
+    input.value = '';
   });
 }

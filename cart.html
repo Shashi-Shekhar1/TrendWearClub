@@ -12,7 +12,19 @@
 </head>
 <body data-page="cart">
 
-  <!-- Navbar -->
+  <div class="announcement-bar" id="announcementBar">
+    <div class="announcement-track">
+      <span>🔥 FLAT 30% OFF on all Graphic Tees — Use code <strong>TREND30</strong></span>
+      <span>🚚 FREE Shipping on orders above ₹999</span>
+      <span>⚡ New Arrivals dropped — Shop the latest streetwear</span>
+      <span>🔥 FLAT 30% OFF on all Graphic Tees — Use code <strong>TREND30</strong></span>
+      <span>🚚 FREE Shipping on orders above ₹999</span>
+      <span>⚡ New Arrivals dropped — Shop the latest streetwear</span>
+    </div>
+    <button class="announcement-close" id="announcementClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <nav class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="nav-logo">TREND<span>WEAR</span></a>
@@ -27,9 +39,9 @@
         </div>
       </div>
       <div class="nav-actions">
-        <a href="#" class="nav-action"><i class="fa-regular fa-heart"></i></a>
-        <a href="cart.html" class="nav-action"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
-        <a href="auth.html" class="nav-action"><i class="fa-regular fa-user"></i></a>
+        <a href="wishlist.html" class="nav-action" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="wishlist-badge"></span></a>
+        <a href="cart.html" class="nav-action" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
+        <a href="auth.html" class="nav-action" aria-label="Account"><i class="fa-regular fa-user"></i></a>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
@@ -41,16 +53,12 @@
         <h1>Your Cart</h1>
         <p class="cart-count-text">Loading...</p>
       </div>
-
-      <!-- Empty State -->
       <div class="cart-empty" id="cartEmpty" style="display:none">
         <i class="fa-solid fa-bag-shopping"></i>
         <h2>Your cart is empty</h2>
         <p>Looks like you haven't added anything to your cart yet.</p>
         <a href="products.html" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Start Shopping</a>
       </div>
-
-      <!-- Cart Content -->
       <div class="cart-layout">
         <div class="cart-items" id="cartItems"></div>
         <div class="order-summary" id="cartSummary"></div>
@@ -58,7 +66,6 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -77,6 +84,7 @@
     </div>
   </footer>
 
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
   <div class="toast-container" id="toastContainer"></div>
   <script src="js/app.js"></script>
 </body>

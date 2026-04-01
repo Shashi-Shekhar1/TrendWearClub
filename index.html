@@ -13,6 +13,30 @@
 </head>
 <body data-page="home">
 
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-logo">TREND<span>WEAR</span></div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <div class="announcement-track">
+      <span>🔥 FLAT 30% OFF on all Graphic Tees — Use code <strong>TREND30</strong></span>
+      <span>🚚 FREE Shipping on orders above ₹999</span>
+      <span>⚡ New Arrivals dropped — Shop the latest streetwear</span>
+      <span>🔥 FLAT 30% OFF on all Graphic Tees — Use code <strong>TREND30</strong></span>
+      <span>🚚 FREE Shipping on orders above ₹999</span>
+      <span>⚡ New Arrivals dropped — Shop the latest streetwear</span>
+    </div>
+    <button class="announcement-close" id="announcementClose" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <!-- Navbar -->
   <nav class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -28,7 +52,7 @@
         </div>
       </div>
       <div class="nav-actions">
-        <a href="#" class="nav-action" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></a>
+        <a href="wishlist.html" class="nav-action" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="wishlist-badge"></span></a>
         <a href="cart.html" class="nav-action" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
         <a href="auth.html" class="nav-action" aria-label="Account"><i class="fa-regular fa-user"></i></a>
       </div>
@@ -40,29 +64,55 @@
     <!-- ═══ HERO ═══ -->
     <section class="hero">
       <div class="hero-bg"></div>
+      <!-- Floating particles -->
+      <div class="hero-particles" id="heroParticles"></div>
       <div class="hero-marquee">
         <div class="hero-marquee-track">
           <span>TRENDWEAR</span><span>WEAR YOUR VIBE</span><span>TRENDWEAR</span><span>WEAR YOUR VIBE</span>
         </div>
       </div>
-      <div class="container" style="position:relative;z-index:1;display:flex;align-items:center;min-height:calc(100vh - 120px)">
+      <div class="container hero-flex">
         <div class="hero-content fade-up">
           <div class="hero-label"><i class="fa-solid fa-bolt"></i> New Collection 2025</div>
           <h1 class="hero-title">WEAR YOUR<br/><span class="highlight">VIBE.</span></h1>
           <p class="hero-desc">Premium t-shirts crafted for the bold generation. From oversized streetwear to minimal classics — find your perfect fit.</p>
           <div class="hero-buttons">
-            <a href="products.html" class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> Shop Now</a>
+            <a href="products.html" class="btn btn-primary btn-glow"><i class="fa-solid fa-bag-shopping"></i> Shop Now</a>
             <a href="products.html" class="btn btn-outline"><i class="fa-solid fa-arrow-right"></i> Explore Collection</a>
           </div>
           <div class="hero-stats">
-            <div><div class="hero-stat-num">500+</div><div class="hero-stat-label">Happy Customers</div></div>
-            <div><div class="hero-stat-num">50+</div><div class="hero-stat-label">Unique Designs</div></div>
+            <div><div class="hero-stat-num counter" data-target="500">0</div><div class="hero-stat-label">Happy Customers</div></div>
+            <div><div class="hero-stat-num counter" data-target="50">0</div><div class="hero-stat-label">Unique Designs</div></div>
             <div><div class="hero-stat-num">4.8★</div><div class="hero-stat-label">Avg Rating</div></div>
           </div>
         </div>
         <div class="hero-images">
           <div class="hero-img-card"><img src="assets/img/product-1.png" alt="Featured Tee" /></div>
           <div class="hero-img-card"><img src="assets/img/product-2.png" alt="Classic Tee" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TRUST BADGES ═══ -->
+    <section class="trust-bar">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item fade-up">
+            <div class="trust-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <div><h4>Free Shipping</h4><p>On orders above ₹999</p></div>
+          </div>
+          <div class="trust-item fade-up">
+            <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div><h4>Secure Payments</h4><p>100% protected checkout</p></div>
+          </div>
+          <div class="trust-item fade-up">
+            <div class="trust-icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <div><h4>Easy Returns</h4><p>15-day return policy</p></div>
+          </div>
+          <div class="trust-item fade-up">
+            <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+            <div><h4>24/7 Support</h4><p>We're always here to help</p></div>
+          </div>
         </div>
       </div>
     </section>
@@ -89,15 +139,102 @@
       </div>
     </section>
 
+    <!-- ═══ PARALLAX BANNER ═══ -->
+    <section class="promo-banner">
+      <div class="promo-banner-bg"></div>
+      <div class="container">
+        <div class="promo-content fade-up">
+          <div class="promo-label"><i class="fa-solid fa-tag"></i> Limited Time Offer</div>
+          <h2>Get <span class="highlight">30% OFF</span><br/>Your First Order</h2>
+          <p>Use code <strong style="color:var(--accent)">TREND30</strong> at checkout. Valid on all collections.</p>
+          <a href="products.html" class="btn btn-primary btn-glow" style="margin-top:24px"><i class="fa-solid fa-bolt"></i> Shop the Sale</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TESTIMONIALS ═══ -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <h2 class="section-title">What Our Customers Say 💬</h2>
+        </div>
+        <div class="testimonials-slider fade-up" id="testimonialsSlider">
+          <div class="testimonial-card">
+            <div class="testimonial-stars stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"The quality is insane for the price. I've ordered 5 tees now and each one is softer than the last. My go-to for graphic tees!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">A</div>
+              <div><strong>Arjun M.</strong><span>Mumbai</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Finally found a brand that gets streetwear right. The oversized fit is perfect and the prints don't fade even after tons of washes."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">P</div>
+              <div><strong>Priya S.</strong><span>Delhi</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <p class="testimonial-text">"Ordered a minimal white tee and I'm blown away. The 220GSM fabric feels premium. Shipping was superfast too — received in 2 days!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">R</div>
+              <div><strong>Rahul K.</strong><span>Bangalore</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Best anime graphic tees I've found online. The detail in the artwork is incredible and the cotton is super breathable."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">S</div>
+              <div><strong>Sneha D.</strong><span>Pune</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ INSTAGRAM FEED ═══ -->
+    <section class="insta-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <h2 class="section-title"><i class="fa-brands fa-instagram" style="color:var(--accent)"></i> Follow Us @trendwear</h2>
+          <a href="#" class="section-link">View on Instagram <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="insta-grid fade-up">
+          <a href="#" class="insta-item"><img src="assets/img/product-1.png" alt="Instagram 1" /><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></a>
+          <a href="#" class="insta-item"><img src="assets/img/product-2.png" alt="Instagram 2" /><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></a>
+          <a href="#" class="insta-item"><img src="assets/img/product-3.png" alt="Instagram 3" /><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></a>
+          <a href="#" class="insta-item"><img src="assets/img/product-4.png" alt="Instagram 4" /><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></a>
+          <a href="#" class="insta-item"><img src="assets/img/product-5.png" alt="Instagram 5" /><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></a>
+          <a href="#" class="insta-item"><img src="assets/img/product-6.png" alt="Instagram 6" /><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ═══ NEWSLETTER ═══ -->
     <section class="newsletter">
       <div class="container">
         <div class="newsletter-card fade-up">
           <h2>Join the <span class="highlight" style="color:var(--accent)">TrendWear</span> Club</h2>
           <p>Get 15% off your first order + early access to new drops.</p>
-          <div class="newsletter-form">
-            <input type="email" placeholder="Enter your email address" />
-            <button class="btn btn-primary">Subscribe</button>
+          <div class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email address" id="newsletterEmail" />
+            <button class="btn btn-primary" id="newsletterBtn">Subscribe</button>
+          </div>
+          <div class="newsletter-features">
+            <span><i class="fa-solid fa-check"></i> Exclusive deals</span>
+            <span><i class="fa-solid fa-check"></i> Early access</span>
+            <span><i class="fa-solid fa-check"></i> No spam</span>
           </div>
         </div>
       </div>
@@ -142,10 +279,21 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; 2025 TrendWear. All rights reserved.</span>
+        <div class="footer-payments">
+          <i class="fa-brands fa-cc-visa"></i>
+          <i class="fa-brands fa-cc-mastercard"></i>
+          <i class="fa-brands fa-cc-paypal"></i>
+          <i class="fa-brands fa-google-pay"></i>
+        </div>
         <span>Made with ♥ in India</span>
       </div>
     </div>
   </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
   <div class="toast-container" id="toastContainer"></div>
   <script src="js/app.js"></script>

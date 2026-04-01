@@ -13,6 +13,21 @@
 </head>
 <body data-page="products">
 
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <div class="announcement-track">
+      <span>🔥 FLAT 30% OFF on all Graphic Tees — Use code <strong>TREND30</strong></span>
+      <span>🚚 FREE Shipping on orders above ₹999</span>
+      <span>⚡ New Arrivals dropped — Shop the latest streetwear</span>
+      <span>🔥 FLAT 30% OFF on all Graphic Tees — Use code <strong>TREND30</strong></span>
+      <span>🚚 FREE Shipping on orders above ₹999</span>
+      <span>⚡ New Arrivals dropped — Shop the latest streetwear</span>
+    </div>
+    <button class="announcement-close" id="announcementClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <!-- Navbar -->
   <nav class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -28,7 +43,7 @@
         </div>
       </div>
       <div class="nav-actions">
-        <a href="#" class="nav-action" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></a>
+        <a href="wishlist.html" class="nav-action" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="wishlist-badge"></span></a>
         <a href="cart.html" class="nav-action" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
         <a href="auth.html" class="nav-action" aria-label="Account"><i class="fa-regular fa-user"></i></a>
       </div>
@@ -43,13 +58,11 @@
         <p>Discover our complete collection of premium tees.</p>
       </div>
 
-      <!-- Mobile Filter Toggle -->
       <button class="btn btn-dark filter-toggle" id="filterToggle" style="display:none">
         <i class="fa-solid fa-sliders"></i> Filters
       </button>
 
       <div class="listing-layout">
-        <!-- Filters Sidebar -->
         <aside class="filters" id="filters">
           <div>
             <div class="filter-title">Category <i class="fa-solid fa-chevron-down"></i></div>
@@ -60,7 +73,6 @@
               <label><input type="checkbox" class="cat-filter" value="oversized" /> Oversized</label>
             </div>
           </div>
-
           <div>
             <div class="filter-title">Size <i class="fa-solid fa-chevron-down"></i></div>
             <div class="size-options">
@@ -71,7 +83,6 @@
               <button class="size-pill" data-size="XXL">XXL</button>
             </div>
           </div>
-
           <div>
             <div class="filter-title">Price Range <i class="fa-solid fa-chevron-down"></i></div>
             <div class="price-range">
@@ -80,7 +91,6 @@
               <input type="number" id="maxPrice" placeholder="₹ Max" />
             </div>
           </div>
-
           <div class="filter-actions">
             <button class="btn btn-dark btn-sm btn-full" id="clearFilters">
               <i class="fa-solid fa-rotate-left"></i> Clear All
@@ -88,7 +98,6 @@
           </div>
         </aside>
 
-        <!-- Product Grid -->
         <div>
           <div class="sort-bar">
             <span>Showing <strong id="productCount">0</strong> products</span>
@@ -106,7 +115,6 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -125,11 +133,13 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; 2025 TrendWear. All rights reserved.</span>
+        <div class="footer-payments"><i class="fa-brands fa-cc-visa"></i><i class="fa-brands fa-cc-mastercard"></i><i class="fa-brands fa-cc-paypal"></i><i class="fa-brands fa-google-pay"></i></div>
         <span>Made with ♥ in India</span>
       </div>
     </div>
   </footer>
 
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
   <div class="toast-container" id="toastContainer"></div>
   <script src="js/app.js"></script>
 </body>
