@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   TRENDWEAR — Core JavaScript
+   STYLE BUFFER — Core JavaScript
    Product data, Cart, Wishlist, Rendering, Interactions
    ═══════════════════════════════════════════════════════ */
 
@@ -353,6 +353,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollProgress();
   initBackToTop();
 
+  // Update navbar auth state (Supabase)
+  if (typeof updateNavAuthState === 'function') {
+    updateNavAuthState();
+  }
+
   const page = document.body.dataset.page;
   switch (page) {
     case 'home':     initHome();     break;
@@ -555,7 +560,7 @@ function initDetail() {
   }
 
   // Update page title
-  document.title = `${product.name} — TrendWear`;
+  document.title = `${product.name} — Style Buffer`;
 
   // Fill in content
   document.getElementById('detailImg').src = product.image;
@@ -780,8 +785,25 @@ function initCheckout() {
 
 /* ═════════════ AUTH PAGE ═════════════ */
 function initAuth() {
+  // Check if user is already logged in — redirect to home
+  if (typeof TrendAuth !== 'undefined') {
+    TrendAuth.getSession().then(({ data }) => {
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode');
+      // Don't redirect if they're resetting password
+      if (data?.session && mode !== 'reset') {
+        window.location.href = 'index.html';
+      }
+      // Show reset password view if mode=reset
+      if (mode === 'reset') {
+        showAuthView('resetPasswordView');
+      }
+    });
+  }
+
+  // ─── Tab Switching ───
   const tabs = document.querySelectorAll('.auth-tab');
-  const forms = document.querySelectorAll('.auth-form');
+  const forms = document.querySelectorAll('#authMainView .auth-form');
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
@@ -789,20 +811,223 @@ function initAuth() {
       forms.forEach(f => f.style.display = 'none');
       tab.classList.add('active');
       document.getElementById(tab.dataset.target).style.display = 'flex';
+      clearAuthMessages();
     });
   });
 
-  // Form submissions
-  document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+  // ─── Helper: Show/hide auth views ───
+  function showAuthView(viewId) {
+    ['authMainView', 'forgotPasswordView', 'resetPasswordView'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = id === viewId ? 'block' : 'none';
+    });
+  }
+
+  function showAuthMessage(containerId, message, type = 'error') {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.style.display = 'flex';
+    el.className = `auth-message auth-message-${type}`;
+    el.innerHTML = `<i class="fa-solid fa-${type === 'error' ? 'circle-exclamation' : type === 'success' ? 'circle-check' : 'circle-info'}"></i><span>${message}</span>`;
+  }
+
+  function clearAuthMessages() {
+    document.querySelectorAll('.auth-message').forEach(el => {
+      el.style.display = 'none';
+    });
+  }
+
+  function setButtonLoading(btnId, loading) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    const text = btn.querySelector('.btn-text');
+    const loader = btn.querySelector('.btn-loader');
+    if (text) text.style.display = loading ? 'none' : 'inline';
+    if (loader) loader.style.display = loading ? 'inline' : 'none';
+    btn.disabled = loading;
+    btn.style.opacity = loading ? '0.7' : '1';
+  }
+
+  // ─── Login Form ───
+  document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    showToast('Login successful! Welcome back.', 'success');
-    setTimeout(() => window.location.href = 'index.html', 1000);
+    clearAuthMessages();
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPass').value;
+
+    if (!email || !password) {
+      showAuthMessage('authMessage', 'Please fill in all fields.');
+      return;
+    }
+
+    setButtonLoading('loginBtn', true);
+
+    if (typeof TrendAuth !== 'undefined') {
+      const { data, error } = await TrendAuth.signIn(email, password);
+      setButtonLoading('loginBtn', false);
+      
+      if (error) {
+        showAuthMessage('authMessage', error.message || 'Invalid email or password.');
+      } else {
+        showToast('Login successful! Welcome back. 🎉', 'success');
+        setTimeout(() => window.location.href = 'index.html', 1000);
+      }
+    } else {
+      setButtonLoading('loginBtn', false);
+      showAuthMessage('authMessage', 'Auth service not loaded. Check your Supabase configuration.');
+    }
   });
 
-  document.getElementById('signupForm')?.addEventListener('submit', (e) => {
+  // ─── Signup Form ───
+  document.getElementById('signupForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    showToast('Account created successfully!', 'success');
-    setTimeout(() => window.location.href = 'index.html', 1000);
+    clearAuthMessages();
+    const name = document.getElementById('signupName').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const password = document.getElementById('signupPass').value;
+    const confirm = document.getElementById('signupConfirm').value;
+
+    if (!name || !email || !password || !confirm) {
+      showAuthMessage('authMessage', 'Please fill in all fields.');
+      return;
+    }
+
+    if (password.length < 6) {
+      showAuthMessage('authMessage', 'Password must be at least 6 characters.');
+      return;
+    }
+
+    if (password !== confirm) {
+      showAuthMessage('authMessage', 'Passwords do not match.');
+      return;
+    }
+
+    setButtonLoading('signupBtn', true);
+
+    if (typeof TrendAuth !== 'undefined') {
+      const { data, error } = await TrendAuth.signUp(email, password, name);
+      setButtonLoading('signupBtn', false);
+      
+      if (error) {
+        showAuthMessage('authMessage', error.message || 'Could not create account.');
+      } else {
+        // Check if email confirmation is required
+        if (data?.user?.identities?.length === 0) {
+          showAuthMessage('authMessage', 'An account with this email already exists.', 'error');
+        } else if (data?.session) {
+          // Auto-confirmed (email confirmation disabled in Supabase)
+          showToast('Account created successfully! 🎉', 'success');
+          setTimeout(() => window.location.href = 'index.html', 1000);
+        } else {
+          // Email confirmation required
+          showAuthMessage('authMessage', 'Check your email for a confirmation link to complete your registration.', 'success');
+        }
+      }
+    } else {
+      setButtonLoading('signupBtn', false);
+      showAuthMessage('authMessage', 'Auth service not loaded. Check your Supabase configuration.');
+    }
+  });
+
+  // ─── Forgot Password Link ───
+  document.getElementById('forgotPasswordLink')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    showAuthView('forgotPasswordView');
+  });
+
+  // ─── Back to Login ───
+  document.getElementById('backToLoginBtn')?.addEventListener('click', () => {
+    showAuthView('authMainView');
+    clearAuthMessages();
+  });
+
+  // ─── Forgot Password Form ───
+  document.getElementById('forgotPasswordForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearAuthMessages();
+    const email = document.getElementById('forgotEmail').value.trim();
+
+    if (!email) {
+      showAuthMessage('forgotMessage', 'Please enter your email address.');
+      return;
+    }
+
+    setButtonLoading('forgotBtn', true);
+
+    if (typeof TrendAuth !== 'undefined') {
+      const { error } = await TrendAuth.resetPassword(email);
+      setButtonLoading('forgotBtn', false);
+
+      if (error) {
+        showAuthMessage('forgotMessage', error.message || 'Failed to send reset email.');
+      } else {
+        showAuthMessage('forgotMessage', 'Password reset link sent! Check your email inbox.', 'success');
+      }
+    } else {
+      setButtonLoading('forgotBtn', false);
+      showAuthMessage('forgotMessage', 'Auth service not loaded.');
+    }
+  });
+
+  // ─── Reset Password Form (after clicking email link) ───
+  document.getElementById('resetPasswordForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearAuthMessages();
+    const newPass = document.getElementById('newPass').value;
+    const confirmNew = document.getElementById('confirmNewPass').value;
+
+    if (!newPass || !confirmNew) {
+      showAuthMessage('resetMessage', 'Please fill in both fields.');
+      return;
+    }
+
+    if (newPass.length < 6) {
+      showAuthMessage('resetMessage', 'Password must be at least 6 characters.');
+      return;
+    }
+
+    if (newPass !== confirmNew) {
+      showAuthMessage('resetMessage', 'Passwords do not match.');
+      return;
+    }
+
+    setButtonLoading('resetBtn', true);
+
+    if (typeof TrendAuth !== 'undefined') {
+      const { error } = await TrendAuth.updatePassword(newPass);
+      setButtonLoading('resetBtn', false);
+
+      if (error) {
+        showAuthMessage('resetMessage', error.message || 'Failed to update password.');
+      } else {
+        showAuthMessage('resetMessage', 'Password updated successfully! Redirecting...', 'success');
+        showToast('Password updated! 🎉', 'success');
+        setTimeout(() => window.location.href = 'index.html', 1500);
+      }
+    } else {
+      setButtonLoading('resetBtn', false);
+      showAuthMessage('resetMessage', 'Auth service not loaded.');
+    }
+  });
+
+  // ─── Google OAuth ───
+  document.getElementById('googleSignInBtn')?.addEventListener('click', async () => {
+    if (typeof TrendAuth !== 'undefined') {
+      const { error } = await TrendAuth.signInWithGoogle();
+      if (error) showToast(error.message || 'Google sign-in failed', 'error');
+    } else {
+      showToast('Auth service not loaded', 'error');
+    }
+  });
+
+  // ─── Apple OAuth ───
+  document.getElementById('appleSignInBtn')?.addEventListener('click', async () => {
+    if (typeof TrendAuth !== 'undefined') {
+      const { error } = await TrendAuth.signInWithApple();
+      if (error) showToast(error.message || 'Apple sign-in failed', 'error');
+    } else {
+      showToast('Auth service not loaded', 'error');
+    }
   });
 }
 
@@ -940,7 +1165,7 @@ function initNewsletter() {
       showToast('Please enter a valid email address', 'error');
       return;
     }
-    showToast('Welcome to the TrendWear Club! 🎉', 'success');
+    showToast('Welcome to the Style Buffer Club! 🎉', 'success');
     input.value = '';
   });
 }
